@@ -86,18 +86,18 @@ A carga respeita rigorosamente a hierarquia de chaves estrangeiras (sem desativa
 ## ⚙️ 5. Automação, Segurança e Contingência (Sprint 3 — Rotinas, DCL & Backup)
 
 ### 5.1. Programação no SGBD
-* **Stored Procedure (`sp_aplicar_desconto_categoria`):** Aplica reajuste percentual promocional em massa nos produtos de uma categoria específica.
-* **User Defined Function (`fn_classificar_fidelidade_cliente`):** Classifica o perfil de compra do cliente com base no volume acumulado de pedidos.
-* **Triggers de Blindagem e Auditoria (`BEFORE INSERT`, `AFTER INSERT`, `AFTER UPDATE` / `AFTER DELETE`):**
-  * Impedem vendas quando a quantidade solicitada excede o saldo disponível em estoque (`SIGNAL SQLSTATE '45000'`).
-  * Atualizam automaticamente o saldo de estoque e os totais dos pedidos.
-  * Registram rastros de alterações críticas na tabela `log_auditoria_operacoes`.
+* **Stored Procedure (`sp_aplicar_desconto_categoria`):** Aplica reajuste percentual promocional em massa nos produtos de uma categoria específica, com trava de segurança bloqueando percentuais `<= 0%` ou `> 50%` (`SIGNAL SQLSTATE '45000'`) e registro automático na auditoria.
+* **User Defined Function (`fn_classificar_fidelidade_cliente`):** Classifica o perfil de compra do cliente (`DIAMANTE`, `OURO`, `PRATA` ou `PROSPECT (SEM COMPRAS)`) com base no volume acumulado de pedidos.
+* **Triggers de Blindagem e Auditoria (`BEFORE INSERT`, `AFTER INSERT`, `AFTER DELETE`):**
+  * Impedem vendas quando a quantidade solicitada excede o saldo disponível em estoque (`SIGNAL SQLSTATE '45000'`) e preenchem o preço oficial automaticamente quando informado zero/nulo.
+  * Atualizam automaticamente o saldo de estoque, os totais dos pedidos e registram baixas e estornos na tabela `log_auditoria_operacoes`.
 
 ### 5.2. Controle de Acesso e Privilégios Mínimos (DCL)
 Configuração de perfis isolados de segurança (`CREATE USER`, `GRANT`, `REVOKE`, `FLUSH PRIVILEGES`):
-* **`admin_dba`:** Privilégios administrativos totais sobre `db_techmart`.
-* **`gerente_comercial`:** Permissões de consulta, inserção e atualização, com revogação explícita de exclusão (`REVOKE DELETE`).
-* **`operador_pdv`:** Acesso restrito estritamente às operações de frente de caixa (`pedidos` e `itens_pedido`).
+* **`admin_dba`:** Privilégios administrativos totais sobre `db_techmart` com `GRANT OPTION`.
+* **`gerente_comercial`:** Permissão de leitura geral (`SELECT`), execução das rotinas (`EXECUTE`) e revogação explícita de alteração direta na tabela de produtos (`REVOKE UPDATE ON db_techmart.produtos`).
+* **`operador_pdv`:** Acesso restrito estritamente às operações de frente de caixa (`SELECT` em produtos/clientes e `SELECT, INSERT` em `pedidos` e `itens_pedido`).
+
 
 ---
 
