@@ -25,7 +25,7 @@ A **TechMart Corporate Systems** é uma rede nacional de tecnologia e equipament
 O pacote final de entrega deve ser compactado no formato `.ZIP` seguindo o padrão `Nome_Sobrenome_TechMart.zip` e conter rigorosamente os **4 arquivos SQL** abaixo:
 
 ```text
-📦 Nome_Sobrenome_TechMart.zip
+📦 Guilherme_Tomaz_TechMart.zip
  ┣ 📜 01_sprint1_ddl.sql             # Estrutura Física do Banco (Criação de Schema, Tabelas, PKs, FKs e Restrições)
  ┣ 📜 02_sprint2_dml_dql.sql         # Carga Inicial de Dados (DML) + 10 Relatórios Gerenciais da Diretoria (DQL)
  ┣ 📜 03_sprint3_automacao_dcl.sql   # Stored Procedure, Function, Triggers, Controle de Acesso (DCL) e Logs de Teste
